@@ -8,7 +8,7 @@ def conectar_postgres():
             host="localhost",
             dbname="joao",
             user="postgres",
-            password="***",
+            password="1212",
             port=5432
         )
         print("Conectado ao PostgreSQL!")
@@ -45,8 +45,10 @@ def consultar_tabela(opcao):
     match opcao:
         case 1:
             cur.execute("SELECT * FROM aeronave;")
-            print("Tabela: aeronave")
-
+            if conn is None:
+                print("Tabela: aeronave")
+            else:
+                print("Sem dados na tabela!")
         case 2:
             cur.execute("SELECT * FROM aeroporto;")
             print("Tabela: aeroporto")
